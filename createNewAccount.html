@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Users App</title>
+        <link href="resource/css/bootstrap.min.css" rel="stylesheet">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="frontend/resource/css/w3.css">
+        <link rel="stylesheet" type="text/css" href="frontend/resource/css/myFirstWebPage.css">
+        
+    </head>
+    
+    
+    <body  style="background-color: lightgreen" class="w3-light-grey bg-image imgDessert">
+<!--            <div class="row"   style="background-color: bisque;">
+                <div class="col-md-1 w3-right-align w3-margin-top w3-margin-top">
+                    <img  src="resource\Img\circle-image-myportpic.png" id="userIdPic" name="userIdPic" style="width:85%;height:40%;" alt="Avatar">
+                    
+                </div>
+                <div class="col-md-2 w3-left-align w3-margin-top w3-margin-top">
+                    <label for="name">My name is : </label><br>
+                    <span><input type = "text" id="name" name = "name" size="10" readonly/> </span>
+                    <span><input type = "text" id="userId" name = "userId" size="10"/> </span>                    
+                </div>
+                
+                <div class="col-md-7 ">
+                    <p class="c_cust_header" > Person Creation Management</p>  
+                </div>
+                <div class="col-md-2 w3-right-align ">
+                    <div class="w3-right-align w3-display-bottomright">
+                        <img class="w3-text-white  w3-margin-right"
+                                src="resource\Img\star-transparent.gif"
+                                style="width:50%" alt="Avatar">
+                    </div>
+                    <div class="w3-display-bottomright w3-margin-right ">
+                        <a class="c_head w3-text-white w3-right-align ">Star Connect</a>
+                    </div>                    
+                </div>
+            </div> -->
+
+        
+  	<form id="userForm"  enctype="multipart/form-data">
+
+            <div class="row"> 
+                <div class="col-sm-offset-.2 col-md-5">                
+                    <!--<input type = "button" class="crud-btn" id="btnEditUser"  value = " Edit     ">-->                                    
+                    <input type = "button" class="crud-btn" id="btnExit"  onClick="backToMainPage(event)" value = " Exit     ">                                    
+<!--                    <input type = "button" class="crud-btn" onClick="deleteData(event)" id="btnDeleteUser" value =  " Delete   " >-->
+                    <!--<input type = "button" class="crud-btn" id="btnAddUser"  value =   " New User ">-->
+                    <input type = "submit" class="crud-btn" id="btnSaveUser"  onClick="saveData(event)" value = " Save     ">                
+                </div>
+                <div class="col-md-6">                
+                </div>
+
+                    
+            </div>
+                        
+            
+            <div class="row"> 
+
+                <div class="col-md-3">
+                    <p id="result"> </p>
+                    <div>
+                    <h4> Select App : </h4>
+                        <select id="userApp" name="userApp" >
+<!--                            <option value="UseTheApp" >UseTheApp</option>
+                            <option value="PersonApp" >Person Master Data</option>
+                            <option value="ThePageBookApp" >ThePageBook App</option>-->
+                            <option  value="PostItApp" selected>Post It App</option>
+                        </select>
+                    </div><br>
+                    <img  id="idpic"
+                        src="" 
+                        style="width:50%" alt="Avatar"> 
+
+                    <div>
+                        User ID   : <button type = "button" class="crud-btn" onClick="findData(event)" id="btnFetchUser" > Find User ID</button>
+                                <br><input type = "text" id="userId" name = "userId" required/> 
+                    </div>
+                    <h4>User Detail:</h4>
+            
+                        <!--<br><input type = "text" id="user" name = "user"/> --> 
+            
+                    User Name : <br><input type = "text" id="name" name = "name" required   /> 
+                        <select id="userType" name="userType">
+                            <option value="Admin" >Admin</option>
+                            <option value="Trainor" >Trainor</option>
+                            <option value="Student" >Student</option>
+                            <option value="Client" >Client</option>
+                            <option value="Support" >Support</option>
+                            <option value="Test" >Test Support</option>
+                            <option value="Guest" selected>Guest</option>
+                        </select><br>
+                    Login (*)    : <br><input type = "text" id="login" name = "login" required   /> <br>
+                    Password (*)  : <br><input type = "password" id="password" name = "password" placeholder="" required   /> <br>
+                    Email (*)    : <br><input type = "email" id="email" name = "email" placeholder="email@example.com" required   /> <br>
+
+                    <h4> Remarks area:</h4>
+                        <textarea rows="6" cols="25" name="txt_area"  >God is good!
+                        </textarea> <!-- formatting work as pre -->                
+                   
+                    <h4>Data Creation Detail:</h4>
+                        Created by  : <br><input type = "text" id="createdBy" name = "createdBy" disabled="disabled" value="admin" readonly /> <br>
+                        Date Created: <br><input type = "text" id="dateCreated" name = "dateCreated" disabled="disabled"  readonly/> <br>
+                                        <input type="hidden" id="timestamp" name="timestamp" />
+                        <p id="resultUpload"> </p>
+                    
+                </div>
+                <div class="col-md-3">
+                    <h4>Person Detail:</h4>
+                        Person Name (*): <br><input type = "text" id="firstName" name = "firstName" placeholder="First" required   /> 
+                          <br><input type = "text" id="middleName" name = "middleName" placeholder="Middle" required   /> 
+                          <br><input type = "text" id="lastName" name = "lastName" placeholder="Last" required   /> 
+                          <br><input type = "text" id="suffixName" name = "suffixName" placeholder="Suffix"   /> <br>
+                        Age:          <br>  <input type = "text" id="age" name = "age"   /> <br>
+                        Gender (*):    <br> <select id="gender" name="gender" required  >
+                            <option value="Male" >Male</option>
+                            <option value="Female" >Female</option>                        
+                        </select> <br>
+                            Birth Date (DD/MM/YYYY) (*): <br> <input type = "date" id="birthDate" name = "birthDate" required   /> <br>
+                            Place of Birth: <br> <input type = "text" id="placeOfBirth" name = "placeOfBirth"   /><br>
+                            Church/Religion: <br> <select id="churchRel" name="churchRel"  >
+                                <option value="Baptist" >Baptist </option>
+                                <option value="Catholic" selected>Catholic</option>
+                                <option value="ChristianFellow">Christian Fellowship</option>
+                                <option value="INC" >Iglesia Ni Cristo</option>
+                                <option value="IND" >Iglesia Ng Diyos</option>
+                                <option value="ISLAM" >Islam</option>
+                                <option value="MCGI" >Member Church of GOD International</option>
+                                </select> <br>
+
+                                <!--<p><a href="js.html" target="_blank"> JavaScript Tutorial</a> in new Window.</p>-->
+                            Personal Web Site: <br> <input type = "url" id="personalWebSite" name = "personalWebSite" placeholder = "http://rolandopmarcos.github.io"   /><br>
+                            <h4>Contact Detail:</h4>
+                            Primary Contact Phone (*): <br><input type = "text" id="phoneNumber" name = "phoneNumber" required   /> <br>
+                            Home Phone: <br><input type = "text" id="homePhoneNumber" name = "homePhoneNumber"   /> <br>
+                    
+                </div>
+             
+                <div class="col-md-3">
+                    <h4>Address Detail:</h4>            
+                        House Number : <br><input type = "text" id="houseNumber" name = "houseNumber"   /> <br>
+                        Bldg. Name:   <br><input type = "text" id="bldgNumber" name = "bldgNumber"   /> <br>
+                        Barangay : <br><input type = "text" id="brgyNumber" name = "brgyNumber"   /> <br>
+                        Street Number: <br><input type = "text" id="streetNumber" name = "streetNumber"    /> <br>
+                        Street Name: <br><input type = "text" id="streetName" name = "streetName"   /> <br>
+                        Region: <br><input type = "text" id="region" name = "region"   /> <br>
+                        City/Province: <br><input type = "text" id="city" name = "city"   /> <br>
+                        Country (*): <br><input type = "text" id="country" name = "country" required   /> <br>
+
+                    <h4>Work Detail:</h4>            
+                    Profession  : <br><input type = "text" id="profession" name = "profession"   /> <br>
+                    Work/Company: <br><input type = "text" id="company" name = "company"   /> <br>
+                    Contact #:    <br><input type = "text" id="companyPhone" name = "companyPhone"   /> <br>
+                    Place        : <br><input type = "text" id="companyPlace" name = "companyPlace"   /> <br>
+                    Web site     : <br><input type = "text" id="companyWebSite" name = "companyWebSite"   /> <br>
+                        
+                        
+                    <p id="outputAddUser"> </p>
+                                
+                </div>
+                <div class="col-md-3">
+                    <h4>File Upload:</h4>
+                    <!--class="file-field-wrapper"-->
+                    <div >
+                        <div style="margin: 10px 0;">
+                            <input type="file" id="file" name="file" accept=".pdf,.doc,.docx" size="25">
+                            <label for= "file" class="file-btn"> Select File: </label>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <input type="text" id="fileName" name="fileName" class="custom-field" placeholder="No file name selected" readonly size="20">
+                                </div>    
+                                <div class="col-md-4">
+                                    <button type = "button" class="crud-btn" onClick="removeFileUpl(event,'File')" id="btnRemoveFile" style="display: block;" > Remove</button>                                                        
+                                </div>    
+                            </div>
+
+                            
+
+                            <span id="file-display" class="existing-name"> </span>
+                            <input type="hidden" id="existing_file_name" name="existing_file_name" />
+                            <input type="hidden" id="existing_file_path" name="existing_file_path" />
+                            <input type="hidden" id="existing_file_original" name="existing_file_original" />
+                            <input type="hidden" id="existing_file_url" name="existing_file_url" />            
+
+                            <input type="hidden" id="existing_file_size" name="existing_file_size" />
+                            <input type="hidden" id="existing_file_type" name="existing_file_type" />
+                            
+                            
+                        </div>
+
+                        <div style="margin: 10px 0;">
+                            <input type="file" id="fileImg" name="fileImg" accept="image/*" size="25" required>
+                            <label for= "fileImg" class="file-btn"> Select Image (*): </label>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <input type="text" id="fileImgName" name="fileImgName" class="custom-field" placeholder="No image file name selected" readonly size="20">
+                                </div>    
+                                <div class="col-md-4">
+                                    <button type = "button" class="crud-btn" onClick="removeFileUpl(event,'FileImg')" id="btnRemoveFileImg" style="display: block;" > Remove</button>                                
+                                </div>    
+                            </div>
+                            
+
+                            <span id="fileImg-display" class="existing-name"> </span>
+                            <input type="hidden" id="existing_fileImg_name" name="existing_fileImg_name" />
+                            <input type="hidden" id="existing_fileImg_path" name="existing_fileImg_path" />
+                            <input type="hidden" id="existing_fileImg_original" name="existing_fileImg_original" />
+                            <input type="hidden" id="existing_fileImg_url" name="existing_fileImg_url" />                                
+                            
+                            <input type="hidden" id="existing_fileImg_size" name="existing_fileImg_size" />
+                            <input type="hidden" id="existing_fileImg_type" name="existing_fileImg_type" />
+                            
+                        </div>
+                        <div style="margin: 10px 0;">
+                            <input type="file" id="fileVideo" name="fileVideo" accept="video/*" size="25">
+                            <label for= "fileVideo" class="file-btn"> Select Video: </label>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <input type="text" id="fileVideoName" name="fileVideoName" class="custom-field" placeholder="No video file name selected" readonly size="20">
+                                </div>    
+                                <div class="col-md-4">
+                                    <button type = "button" class="crud-btn" onClick="removeFileUpl(event,'FileVideo')(event)" id="btnRemoveFileVideo" style="display: block;" > Remove</button>                                                        
+                                </div>    
+                            </div>
+  
+<!--                            </div>-->
+
+                            
+
+                            <span id="fileVideo-display" class="existing-name"> </span>
+                            <input type="hidden" id="existing_fileVideo_name" name="existing_fileVideo_name" />
+                            <input type="hidden" id="existing_fileVideo_path" name="existing_fileVideo_path" />
+                            <input type="hidden" id="existing_fileVideo_original" name="existing_fileVideo_original" />
+                            <input type="hidden" id="existing_fileVideo_url" name="existing_fileVideo_url" />                                
+
+                            <input type="hidden" id="existing_fileVideo_size" name="existing_fileVideo_size" />
+                            <input type="hidden" id="existing_fileVideo_type" name="existing_fileVideo_type" />
+
+                        </div>
+                    </div><!-- comment -->
+
+                <div><!-- comment -->
+                <h4>Video:</h4>
+
+                <div >
+                    <video id="idVideo" width= "300" height= "240" 
+                           controls poster="" preload="metadata">
+                        <source src="" id="vidSrc" type="video/mp4">
+                        Your browser does not support video                        
+                    </video> 
+                </div>
+                                        
+                
+            </div>
+
+                </div>
+                            
+           </div> <!-- class="row"> -->
+<!--           <div class="row"> 
+                <div class="col-md-12">
+            </div>-->
+      	</form> 
+        
+       
+
+        <style>
+            .existing-name {color: #2c3e50; margin-left: 8px; font-size: 0.9em;}
+            .existing-name a {color: #0066cc; text-decoration: none;}
+            
+            
+            input[type="file"] {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+                pointer-events: none;
+            }
+            .file-btn, .crud-btn{
+                display: inline-block;
+                padding: 6px 12px;
+                background: #007bff;
+                color: white;
+                border-radius: 4px;
+                margin-right: 8px;
+                user-select: none;
+                
+            }
+            
+            
+            .file-btn:hover {
+                background: #0056b3;
+            }
+            .crud-btn:hover {
+                background: #0056b3;
+            }
+            .custom-field {
+                
+                padding: 6px 8px;
+                background: #f8f9fa;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                min-width: 250px;
+            }
+        </style>
+
+	<script src="frontend/resource/js/myFirstWebPage.js"></script>    
+        <script src="frontend/resource/js/jquery.min.js"></script>
+	<script src="frontend/resource/js/bootstrap.js"></script>
+	<script src="frontend/resource/js/bootstrap.min.js"></script>       
+	<!--<script src="frontend/resource/js/my_jquery.js"></script>-->
+  	<script src="frontend/resource/js/master.js"></script>
+        
+        
+			
+
+		
+    </body>
+
+</html>
+
+

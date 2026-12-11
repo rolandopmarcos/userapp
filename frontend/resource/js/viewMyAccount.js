@@ -1,0 +1,1022 @@
+            
+    	   //replace eoth your render backend url 
+           //const BACKEND_URL = "http://localhost:3000/";
+            const BACKEND_URL = "";
+//          const BACKEND_URL = "https://your-backend-name.onrender.com";
+			//const user = document.getElementById("user").value;
+            //user detail
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const userJSON = urlParams.get('userData');
+            const user = JSON.parse(decodeURIComponent(userJSON));
+            
+           
+            let appUser =  user.user; //'rolando';
+                const origin = window.location.origin;
+                // Hostname (domain/IP) → "localhost" or "example.com"
+                const hostname = window.location.hostname;
+                // Port → "3000" (string); empty string if using default 80/443
+                const port = window.location.port;
+                // Host = hostname + port (includes colon if port is present)
+                const host = window.location.host;
+                // Protocol → "http:" or "https:"
+                const protocol = window.location.protocol;
+            
+                const src_port_passed = urlParams.get('src_port');
+            
+
+            const appField = document.getElementById("userApp");
+
+            const userIdField = document.getElementById("userId");				
+            userIdField.value = appUser;
+            
+            //const userField = document.getElementById("user");
+            const typeField = document.getElementById("userType");
+            const nameField = document.getElementById("name");
+            const loginField = document.getElementById("login");
+            const passwordField = document.getElementById("password");
+            const emailField = document.getElementById("email");
+            const txtAreaField = document.getElementById("txt_area");
+            
+            const firstNameField = document.getElementById("firstName");
+            const middleNameField = document.getElementById("middleName");
+            const lastNameField = document.getElementById("lastName");
+            const suffixNameField = document.getElementById("suffixName");
+            const ageField = document.getElementById("age");
+            const genderField = document.getElementById("gender");
+            const birthDateField = document.getElementById("birthDate");
+            const placeOfBirthField = document.getElementById("placeOfBirth");
+            const personalWebSiteField = document.getElementById("personalWebSite");
+
+            //contact detail
+            const phoneNumberField = document.getElementById("phoneNumber");
+            const homePhoneNumberField = document.getElementById("homePhoneNumber");
+            
+            //address detail
+            const houseNumberField = document.getElementById("houseNumber");
+            const bldgNumberField = document.getElementById("bldgNumber");
+            const brgyNumberField = document.getElementById("brgyNumber");
+            const streetNumberField = document.getElementById("streetNumber");
+            const streetNameField = document.getElementById("streetName");
+            const regionField = document.getElementById("region");
+            const cityField = document.getElementById("city");
+            const countryField = document.getElementById("country");
+            
+            
+            //company detail
+            const professionField = document.getElementById("profession");
+            const companyField = document.getElementById("company");
+            const companyPhoneField = document.getElementById("companyPhone");
+            const companyPlaceField = document.getElementById("companyPlace");
+            const churchRelField = document.getElementById("churchRel");
+            const companyWebSiteField = document.getElementById("companyWebSite");
+            
+            
+            const outputUserFoundField = document.getElementById("outputUserFound");
+            const btnfetchUserField = document.getElementById("btnFetchUser");
+            const btnDeleteUserField = document.getElementById("btnDeleteUser");
+            const btnAddUserField = document.getElementById("btnAddUser");
+            const btnEditUserField = document.getElementById("btnEditUser");
+            const btnSaveUserField = document.getElementById("btnSaveUser");
+            
+      //      const requestField = document.getElementById("s_request");
+            const fileField = document.getElementById("file");
+            const fileNameField = document.getElementById("fileName");
+            const fileImgField = document.getElementById("fileImg");
+            const fileImgNameField = document.getElementById("fileImgName");
+            const fileVideoField = document.getElementById("fileVideo");
+            const fileVideoNameField = document.getElementById("fileVideoName");
+
+            const idpicField = document.getElementById("idpic");
+            const idVideoField = document.getElementById("idVideo");
+            
+            //data creation
+            const createdByField = document.getElementById("createdBy");
+            const dateCreatedField = document.getElementById("dateCreated");
+            const timestampField = document.getElementById("timestamp");
+            
+            
+            //change event file field
+            fileField.addEventListener('change', function() {
+               if (this.files.length > 0) {
+                  fileNameField.value = this.files[0].name; 
+               } 
+               else {
+                  fileNameField.value = ''; 
+               }
+            });
+            //change event fileImg field
+            fileImgField.addEventListener('change', function() {
+//alert('this.files.length ', this.files.length);
+               if (this.files.length > 0) {
+                  //alert('this.files[0].name ');
+                  //alert('this.files[0].name ', this.files[0].fieldname);  
+                  fileImgNameField.value = this.files[0].name; 
+               } 
+               else {
+                  fileImgNameField.value = ''; 
+               }
+            });
+            //change event fileVideo field
+            fileVideoField.addEventListener('change', function() {
+               if (this.files.length > 0) {
+
+//                                fileImgNameField.value = data.files.fileImg.originalname;
+//                    idpicField.src = data.files.fileImg.path;//fileImgNameField.value; //data.files.fileImg.path;
+
+           //       alert('fileVideoNameField.value this.files[0].name ' + this.files[0].name );
+           // alert('this.files.fileVideo[0].path ' + this.files[0].fileVideo.path);                  
+           
+           
+                  fileVideoNameField.value = this.files[0].name; 
+                  
+//                  alert('fileVideoNameField.value ' + fileVideoNameField.value );
+//                  alert('this.files[0].name ' + this.files[0].name); 
+
+//                  idVideoField.src = document.getElementById("existing-fileVideo-path").value; //data.files.fileImg.path;
+//                  alert('idVideoField.src ' + idVideoField.src );
+//                  alert('existing-fileVideo-path ' + document.getElementById("existing-fileVideo-path").value); 
+//
+//            
+//                  idVideoField.load;
+//                  idVideoField.onload = () => alert('video loaded.');
+//                  idVideoField.onerror = () => alert('err. ' + idVideoField.src);
+
+                  //idVideoFile.
+               } 
+               else {
+                  fileVideoNameField.value = ''; 
+               }
+            });
+            
+ 
+            window.onload = function(){
+                findData();
+                
+                idVideoField.src = fileVideoNameField.value;
+                idpicField.src = fileImgNameField.value;
+            };
+
+            async function backToMainPage(e) {
+                e.preventDefault();
+//                window.open(`http://localhost:3300/index.html?userData=${userJSON}`,`_self`);http://localhost:3100/index.html
+  //              window.open(`http://localhost:3001/index.html`,`_self`);
+              //  window.open(`http://localhost:3001/index_PostItApp.html`,`_self`);
+
+
+                //window.open(`http://localhost:3001/`,`_self`);
+                //window.close();
+                
+                if (port === '3100' && src_port_passed === '3001')
+                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
+                else if (port === '3100' && src_port_passed === '3003')
+                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
+                else if (port === '3100' && ((src_port_passed === '3002') || (src_port_passed === '3202')))
+                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
+                else if (port === '3100' && ((src_port_passed === '3003') || (src_port_passed === '3303')))
+                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);                
+                else 
+                    window.open(`${protocol}//${hostname}:3000/index.html`,`_self`);
+                
+                
+                
+                
+                
+            }
+
+
+//            async function sendRequest() {
+//		const request_value = requestField.value.trim();
+//                
+//		try {
+//                    //e.preventDefault();
+//                    //alert("request 0 " + request_value);
+////                    const res = await fetch(`${BACKEND_URL}/${request_value`, 
+//                    if (request_value === "s_find")
+//                    {
+//  
+//                        const res = await fetch(`${BACKEND_URL}/${userIdField.value.trim()}`);
+//                    }
+//                    else if (request_value === "s_add")
+//                    {
+//                        //const res = await fetch(`${BACKEND_URL}/addUser}`);
+//                        const res = await fetch(`${BACKEND_URL}/addUser`, {
+//                            method: 'POST',
+//                            headers: { 'Content-Type': 'application/json' },
+//                            body: res.json()
+//                        });
+//                        
+//                    }
+//                    /*
+//                    else if (request_value === "s_delete")
+//                    {
+//                        const res = await fetch(`${BACKEND_URL}/deleteUser/${idField.value.trim()}`);
+//                    }
+//                    else if (request_value === "s_add")
+//                    {
+//                        //const res = await fetch(`${BACKEND_URL}/addUser}`);
+//                        const res = await fetch(`${BACKEND_URL}/addUser`, {
+//                            method: 'POST',
+//                            headers: { 'Content-Type': 'application/json' },
+//                            body: res.json()
+//                        });
+//                        
+//                    }
+//                    else (request_value === "s_edit")
+//                    {
+////                        const res = await fetch(`${BACKEND_URL}/saveUser}`);
+//                        const res = await fetch(`${BACKEND_URL}/editUser`, {
+//                            method: 'POST',
+//                            headers: { 'Content-Type': 'application/json' },
+//                            body: res.json()
+//                        });
+//                        
+//                    }
+//            */
+//            //             alert("res.status " + res.status);  
+//                        const data = await res.json(); // now safe
+//              //          alert("request 2" + request_value);
+//  
+//              //      console.log('res ' + res.status());
+//              //      console.log('data ' + data.message);
+//                    
+//                    document.getElementById("result").textContent = data.message;
+//            
+//                    
+//		}	
+//		catch (err) {
+//                    document.getElementById("result").textContent = "Error: " + err ;
+//		}
+//	   }
+
+
+            async function findData() {
+		try {
+   //                 alert('x');
+                //e.preventDefault();  
+                //alert(`res${BACKEND_URL}/${userIdField.value.trim()}  1`);
+                userId = userIdField.value.trim();
+            //    console.log(`userId  ${BACKEND_URL}/${userId}`);
+                const res = await fetch(`${BACKEND_URL}/${userId}`);
+                
+//                    if (!res.ok) 
+//                   
+//                    {     throw new Error(`Server error: ${res.status} `);}
+//                        else
+//                         console.log('res.ok ' +  res.ok);
+							//{alert('res.ok');}
+            	
+                const data =  await res.json();
+                //console.log('data.success ' +  data.success);
+				//if (err) throw err; //new Error(`Server error: ${res.status}`);	
+                if (data.success) {
+                    //console.log('success = ' +  data.success + ' ' + userId);
+//			userField.value = data.user;
+//			nameField.value = data.name;
+//			passwordField.value = data.password;
+//			professionField.value = data.profession;
+			//idField.value = data.id;
+                  //   alert('data.success ', data.success);
+               //      alert('data.message',  data.message);
+                    // alert('data.files.fileImg.path x', data.files.fileImg.filename);
+                       // console.log('data.files.fileImg.path' , data.files.fileImg.path);
+                        const loadRec = await loadRecordToForm(data); //savedRecord from sent back;
+                        const setReadOnlyRec = await setReadOnlyToForm(data);
+                        
+					}
+                    else {
+                        const resetFormRecord = await resetFormRec(); 
+                    //console.log('success = ' +  data.success + ' ' + userId);
+                        
+                        throw new Error(`Data : ${data.message} `);
+			}
+                
+					//}
+                } //try	
+                catch (err) {
+                    document.getElementById("result").textContent = err  ;
+    //                alert('outerror' + "Error: " + err + " ");
+				}
+                }
+            
+            async function resetFormRec() {
+                        idpicField.src = '';
+                        idVideoField.src = '';
+                        appField.value = '';
+                       // userField.value = '';
+			            nameField.value = '';
+                        loginField.value = '';
+			            passwordField.value = '';
+			//idField.value = data.id;
+			//alert(data.success || 'no data found.');
+        		emailField.value = '';
+        		firstNameField.value = '';
+        		middleNameField.value = '';
+                        lastNameField.value = '';
+                        suffixNameField.value = '';
+                        ageField.value = '';
+                        genderField.value = '';
+                        birthDateField.value = '';
+                        placeOfBirthField.value = '';
+                        personalWebSiteField.value = '';
+                        churchRelField.value = '';
+
+                        //contact
+                        phoneNumberField.value = '';
+                        homePhoneNumberField.value = '';
+                
+                        //address
+                        houseNumberField.value = '';
+                        bldgNumberField.value = '';
+                        brgyNumberField.value = '';
+                        streetNumberField.value = '';
+                        streetNameField.value = '';
+                        regionField.value = '';
+                        cityField.value = '';
+                        countryField.value = '';
+
+                        //company detail
+                        professionField.value = '';
+                        companyField.value = '';
+                        companyPhoneField.value = '';
+                        companyPlaceField.value = '';
+                        companyWebSiteField.value = '';
+                        
+                        //createdByField.value = '';
+                       // dateCreatedField.value = '';
+                        
+                        
+                        //loadRecordToForm(data);
+                        document.getElementById("file-display").innerHTML = "";
+                        document.getElementById("existing-file-name").value =  "";
+                        document.getElementById("existing-file-path").value =  "";
+                        document.getElementById("existing-file-original").value =  "";
+                        document.getElementById("existing-file-url").value =  "";
+                        fileNameField.value = "";
+                        
+                        document.getElementById("fileImg-display").innerHTML = "";
+                        document.getElementById("existing-fileImg-name").value =  "";
+                        document.getElementById("existing-fileImg-path").value =  "";
+                        document.getElementById("existing-fileImg-original").value =  "";
+                        document.getElementById("existing-fileImg-url").value =  "";
+                        fileImgNameField.value = "";
+                        
+                        document.getElementById("fileVideo-display").innerHTML = "";
+                        document.getElementById("existing-fileVideo-name").value =  "";
+                        document.getElementById("existing-fileVideo-path").value =  "";
+                        document.getElementById("existing-fileVideo-original").value =  "";
+                        document.getElementById("existing-fileVideo-url").value =  "";
+                        fileVideoNameField.value = "";
+                
+            }
+            async function editData(e) {
+                //const typeField = document.getElementById("userType");
+                e.preventDefault();
+                nameField.readonly = false; 
+                loginField.readonly = false; 
+                passwordField.readonly = false; 
+                emailField.readonly = false; 
+            
+                firstNameField.readonly = false; 
+                middleNameField.readonly = false; 
+                lastNameField.readonly = false; 
+                suffixNameField.readonly = false; 
+                ageField.readonly = false; 
+                genderField.readonly = false; 
+                birthDateField.readonly = false; 
+                placeOfBirthField.readonly = false;
+                personalWebSiteField.readonly = false; 
+                //contact detail
+                phoneNumberField.readonly = false; 
+                homePhoneNumberField.readonly = false; 
+            
+                //address detail
+                houseNumberField.readonly = false; 
+                bldgNumberField.readonly = false; 
+                brgyNumberField.readonly = false; 
+                streetNumberField.readonly = false; 
+                streetNameField.readonly = false; 
+                regionField.readonly = false; 
+                cityField.readonly = false; 
+                countryField.readonly = false; 
+            
+                //company detail
+                professionField.readonly = false; 
+                companyField.readonly = false; 
+                companyPhoneField.readonly = false; 
+                companyPlaceField.readonly = false; 
+                churchRelField.readonly = false; 
+                companyWebSiteField.readonly = false; 
+            
+//                outputUserFoundField = document.getElementById("outputUserFound");
+//                btnfetchUserField = document.getElementById("btnFetchUser");
+//                btndeleteUserField = document.getElementById("btnDeleteUser");
+//                btnaddUserField = document.getElementById("btnAddUser");
+//                requestField.readonly = false; 
+                fileField.readonly = false; 
+                fileNameField.readonly = false; 
+                fileImgField.readonly = false; 
+                fileImgNameField.readonly = false; 
+                fileVideoField.readonly = false; 
+                fileVideoNameField.readonly = false; 
+                idpicField.readonly = false; 
+                idVideoField.readonly = false; 
+            
+                //data creation
+                createdByField.readonly = false; 
+                dateCreatedField.readonly = false; 
+                timestampField.readonly = false; 
+                console.log('timestampField.readonly ' + timestampField.readonly);
+             //   location.reload(true);
+                //window.location.href = window.location.href;
+                
+                
+            }
+            async function loadRecordToForm(data) {
+            //    alert(' data.userData.user 1' + data.userData.userId);
+                appField.value = data.userData.userApp;
+              //  userField.value = data.userData.user;
+                typeField.value = data.userData.userType;
+		        nameField.value = data.userData.name;
+                loginField.value = data.userData.login;
+		        passwordField.value = data.userData.password;
+		        emailField.value = data.userData.email;
+		        firstNameField.value = data.userData.firstName;
+		        middleNameField.value = data.userData.middleName;
+                lastNameField.value = data.userData.lastName;
+                suffixNameField.value = data.userData.suffixName;
+                ageField.value = data.userData.age;
+                genderField.value = data.userData.gender;
+                birthDateField.value = data.userData.birthDate;
+                placeOfBirthField.value = data.userData.placeOfBirth;
+                churchRelField.value = data.userData.churchRel;
+                personalWebSiteField.value = data.userData.personalWebSite;
+                //contact
+                phoneNumberField.value = data.userData.phoneNumber;
+                homePhoneNumberField.value = data.userData.homePhoneNumber;
+                
+                //address
+                houseNumberField.value = data.userData.houseNumber;
+                bldgNumberField.value = data.userData.bldgNumber;
+                brgyNumberField.value = data.userData.brgyNumber;
+                streetNumberField.value = data.userData.streetNumber;
+                streetNameField.value = data.userData.streetName;
+                regionField.value = data.userData.region;
+                cityField.value = data.userData.city;
+                countryField.value = data.userData.country;
+
+                //company detail
+                professionField.value = data.userData.profession;
+                companyField.value = data.userData.company;
+                companyPhoneField.value = data.userData.companyPhone;
+                companyPlaceField.value = data.userData.companyPlace;
+                companyWebSiteField.value = data.userData.companyWebSite;
+                
+                //data creation
+                createdByField.value = data.userData.createdBy;
+                dateCreatedField.value = data.userData.dateCreated;
+                timestampField.value = data.userData.timestamp;
+        
+//        console.log('data.files.file.filename ' + data.files.file.filename);
+//        console.log('data.files.file.path ' + data.files.file.path);
+//        console.log('data.files.file.originalname ' + data.files.file.originalname);
+//        console.log('data.files.file.url ' + data.files.file.url);
+        
+        
+        
+                if (data.files.file){
+                    //show the filename (looks exactly like selected file)
+//                    document.getElementById("file-display").innerHTML = 
+//                            `<a href=${data.files.file.url} target="_blank"> ${data.files.file.originalname}</a>`;
+                    //save all the file details to hidden fields (sent suthomtically)
+                    document.getElementById("existing-file-name").value =  data.files.file.filename;
+                    document.getElementById("existing-file-path").value =  data.files.file.path;
+                    document.getElementById("existing-file-original").value =  data.files.file.originalname;
+                    document.getElementById("existing-file-url").value =  data.files.file.url;
+                    fileNameField.value = data.files.file.originalname;
+                }
+                else {
+//                    document.getElementById("file-display").textContent =  ""; //clear if no file
+                    fileNameField.value = "";
+                }
+            
+//        console.log('data.files.fileImg.filename ' + data.files.file.filename);
+//        console.log('data.files.fileImg.path ' + data.files.file.path);
+//        console.log('data.files.fileImg.originalname ' + data.files.file.originalname);
+//        console.log('data.files.fileImg.url ' + data.files.file.url);
+            
+            
+                if (data.files.fileImg){
+                    //show the filename (looks exactly like selected file)
+//                    document.getElementById("fileImg-display").innerHTML = 
+//                            `<a href=${data.files.fileImg.url} target="_blank"> ${data.files.fileImg.originalname}</a>`;
+                    //save all the file details to hidden fields (sent suthomtically)
+                    document.getElementById("existing-fileImg-name").value =  data.files.fileImg.filename;
+                    document.getElementById("existing-fileImg-path").value =  data.files.fileImg.path;
+                    document.getElementById("existing-fileImg-original").value =  data.files.fileImg.originalname;
+                     //alert('1fileImgNameField.value ', fileImgNameField.value);
+                     //alert('1data.files.fileImg.path ');
+                     //alert('1data.files.fileImg.path 2 ', data.files.fileImg.path);
+                    fileImgNameField.value = data.files.fileImg.originalname;
+                    idpicField.src = data.files.fileImg.path;//fileImgNameField.value; //data.files.fileImg.path;
+                    //alert('idpicField.src ');
+//                    alert('idpicField.src ', idpicField.src );
+//                    alert('idpicField ' + idpicField.id + ' ' + idpicField.src + ' x ' + idpicField.name + ' x ' + fileImgNameField.value);
+                    idpicField.load;
+                    idpicField.onload = () => alert('loaded.');
+                    //idpicField.onerror = () => alert('err. 1 ' + idpicField.src);
+                    //alert('idpicField.load() ' + idpicField.load);
+                    
+
+
+
+            
+                    //alert(' idpicField.value ' + idpicField.value + ' ' + idpicField.src);
+                }
+                else {
+//                    document.getElementById("fileImg-display").textContent =  ""; //clear if no file;
+                    fileImgNameField.value = "";
+                    idpicField.src = "";
+                }
+                
+//        console.log('data.files.fileVideo.filename ' + data.files.fileVideo.filename);
+//        console.log('data.files.fileVideo.path ' + data.files.fileVideo.path);
+//        console.log('data.files.fileVideo.originalname ' + data.files.fileVideo.originalname);
+//        console.log('data.files.fileVideo.url ' + data.files.fileVideo.url);
+                
+                
+                if (data.files.fileVideo){
+                    //show the filename (looks exactly like selected file)
+//                    document.getElementById("fileVideo-display").innerHTML = 
+//                            `<a href=${data.files.fileVideo.url} target="_blank"> ${data.files.fileVideo.originalname}</a>`;
+                    //save all the file details to hidden fields (sent suthomtically)
+                    document.getElementById("existing-fileVideo-name").value =  data.files.fileVideo.filename;
+                    document.getElementById("existing-fileVideo-path").value =  data.files.fileVideo.path;
+                    document.getElementById("existing-fileVideo-original").value =  data.files.fileVideo.originalname;
+                    fileVideoNameField.value = data.files.fileVideo.originalname;
+
+                    idVideoField.src = document.getElementById("existing-fileVideo-path").value; //data.files.fileVideo.path;//fileImgNameField.value; //data.files.fileImg.path;
+                    //alert('idpicField ' + idpicField.id + ' ' + idpicField.src + ' x ' + idpicField.name + ' x ' + fileImgNameField.value);
+                    idVideoField.load;
+                    idVideoField.onload = () => alert('video loaded.');
+                    //idVideoField.onerror = () => alert('err 2. ' + idVideoField.src);
+            
+                }
+                else {
+//                    document.getElementById("fileVideo-display").textContent =  ""; //clear if no file
+                    fileVideoNameField.value = "";
+                    idVideoField.src = "";
+                    
+                }
+                
+
+            }
+            async function setReadOnlyToForm(data) {
+             //   alert(' data.userData.user ' + data.userData.userId);
+                appField.readonly = true; 
+              //  userField.value = data.userData.user;
+                typeField.readonly = true;
+		        nameField.readonly = true;
+                loginField.readonly = true;
+		        passwordField.readonly = true;
+		        emailField.readonly = true;
+		        firstNameField.readonly = true;
+		        middleNameField.readonly = true;
+                lastNameField.readonly = true;
+                suffixNameField.readonly = true;
+                ageField.readonly = true;
+                genderField.readonly = true;
+                birthDateField.readonly = true;
+                placeOfBirthField.readonly = true;
+                churchRelField.readonly = true;
+                personalWebSiteField.readonly = true;
+                //contact
+                phoneNumberField.readonly = true;
+                homePhoneNumberField.readonly = true;
+                
+                //address
+                houseNumberField.readonly = true;
+                bldgNumberField.readonly = true;
+                brgyNumberField.readonly = true;
+                streetNumberField.readonly = true;
+                streetNameField.readonly = true;
+                regionField.readonly = true;
+                cityField.readonly = true;
+                countryField.readonly = true;
+
+                //company detail
+                professionField.readonly = true;
+                companyField.readonly = true;
+                companyPhoneField.readonly = true;
+                companyPlaceField.readonly = true;
+                companyWebSiteField.readonly = true;
+                
+                //data creation
+                createdByField.readonly = true;
+                dateCreatedField.readonly = true;
+//                timestampField.readonly = true;
+        
+//        console.log('data.files.file.filename ' + data.files.file.filename);
+//        console.log('data.files.file.path ' + data.files.file.path);
+//        console.log('data.files.file.originalname ' + data.files.file.originalname);
+//        console.log('data.files.file.url ' + data.files.file.url);
+        
+        
+        
+                if (data.files.file){
+                    //show the filename (looks exactly like selected file)
+//                    document.getElementById("file-display").innerHTML = 
+//                            `<a href=${data.files.file.url} target="_blank"> ${data.files.file.originalname}</a>`;
+                    //save all the file details to hidden fields (sent suthomtically)
+                    document.getElementById("existing-file-name").value =  data.files.file.filename;
+                    document.getElementById("existing-file-path").value =  data.files.file.path;
+                    document.getElementById("existing-file-original").value =  data.files.file.originalname;
+                    document.getElementById("existing-file-url").value =  data.files.file.url;
+                    fileNameField.value = data.files.file.originalname;
+                }
+                else {
+//                    document.getElementById("file-display").textContent =  ""; //clear if no file
+                    fileNameField.value = "";
+                }
+            
+//        console.log('data.files.fileImg.filename ' + data.files.file.filename);
+//        console.log('data.files.fileImg.path ' + data.files.file.path);
+//        console.log('data.files.fileImg.originalname ' + data.files.file.originalname);
+//        console.log('data.files.fileImg.url ' + data.files.file.url);
+            
+            
+                if (data.files.fileImg){
+                    //show the filename (looks exactly like selected file)
+//                    document.getElementById("fileImg-display").innerHTML = 
+//                            `<a href=${data.files.fileImg.url} target="_blank"> ${data.files.fileImg.originalname}</a>`;
+                    //save all the file details to hidden fields (sent suthomtically)
+                    document.getElementById("existing-fileImg-name").value =  data.files.fileImg.filename;
+                    document.getElementById("existing-fileImg-path").value =  data.files.fileImg.path;
+                    document.getElementById("existing-fileImg-original").value =  data.files.fileImg.originalname;
+                     //alert('1fileImgNameField.value ', fileImgNameField.value);
+                     //alert('1data.files.fileImg.path ');
+                     //alert('1data.files.fileImg.path 2 ', data.files.fileImg.path);
+                    fileImgNameField.value = data.files.fileImg.originalname;
+                    idpicField.src = data.files.fileImg.path;//fileImgNameField.value; //data.files.fileImg.path;
+                    //alert('idpicField.src ');
+//                    alert('idpicField.src ', idpicField.src );
+//                    alert('idpicField ' + idpicField.id + ' ' + idpicField.src + ' x ' + idpicField.name + ' x ' + fileImgNameField.value);
+                    idpicField.load;
+                    idpicField.onload = () => alert('loaded.');
+                    //idpicField.onerror = () => alert('err. 1 ' + idpicField.src);
+                    //alert('idpicField.load() ' + idpicField.load);
+                    
+
+
+
+            
+                    //alert(' idpicField.value ' + idpicField.value + ' ' + idpicField.src);
+                }
+                else {
+//                    document.getElementById("fileImg-display").textContent =  ""; //clear if no file;
+                    fileImgNameField.value = "";
+                    idpicField.src = "";
+                }
+                
+//        console.log('data.files.fileVideo.filename ' + data.files.fileVideo.filename);
+//        console.log('data.files.fileVideo.path ' + data.files.fileVideo.path);
+//        console.log('data.files.fileVideo.originalname ' + data.files.fileVideo.originalname);
+//        console.log('data.files.fileVideo.url ' + data.files.fileVideo.url);
+                
+                
+                if (data.files.fileVideo){
+                    //show the filename (looks exactly like selected file)
+//                    document.getElementById("fileVideo-display").innerHTML = 
+//                            `<a href=${data.files.fileVideo.url} target="_blank"> ${data.files.fileVideo.originalname}</a>`;
+                    //save all the file details to hidden fields (sent suthomtically)
+                    document.getElementById("existing-fileVideo-name").value =  data.files.fileVideo.filename;
+                    document.getElementById("existing-fileVideo-path").value =  data.files.fileVideo.path;
+                    document.getElementById("existing-fileVideo-original").value =  data.files.fileVideo.originalname;
+                    fileVideoNameField.value = data.files.fileVideo.originalname;
+
+                    idVideoField.src = document.getElementById("existing-fileVideo-path").value; //data.files.fileVideo.path;//fileImgNameField.value; //data.files.fileImg.path;
+                    //alert('idpicField ' + idpicField.id + ' ' + idpicField.src + ' x ' + idpicField.name + ' x ' + fileImgNameField.value);
+                    idVideoField.load;
+                    idVideoField.onload = () => alert('video loaded.');
+                    //idVideoField.onerror = () => alert('err 2. ' + idVideoField.src);
+            
+                }
+                else {
+//                    document.getElementById("fileVideo-display").textContent =  ""; //clear if no file
+                    fileVideoNameField.value = "";
+                    idVideoField.src = "";
+                    
+                }
+                
+
+            }
+            async function saveData(e) {
+	
+                e.preventDefault();
+                                                
+                const formData = new FormData;
+ //alert("formData.append ");
+                formData.append("userApp", appField.value);
+                formData.append("userType", typeField.value);
+ 
+                //formData.append("user", userField.value);
+                formData.append("name", nameField.value);   //validate required
+                if (validators.required(nameField.value) !== true ) {
+                    alert('NameField) ' + validators.required(nameField.value));
+                    return false;
+                }
+                
+                formData.append("login", loginField.value); //validate required minlenght
+                if (validators.required(loginField.value) !== true ) {
+                    alert('LoginField ' + validators.required(loginField.value));
+                    return false;
+                }
+                
+                formData.append("password", passwordField.value); //validate required
+                if (validators.required(passwordField.value) !== true ) {
+                    alert('PasswordField ' + validators.required(passwordField.value));
+                    return false;
+                }
+                
+                formData.append("email", emailField.value); //validate required email format 
+  //              val = validators.required(emailField.value);
+//                (val) => {alert validators.required(emailField.value); return false;}  
+//                if (validators.required(emailField.value) !== true ) {
+//                        alert('EmailField ' + validators.required(emailField.value));
+//                        return false;
+//                }   
+                
+                if (validators.required(emailField.value) !== true ) {
+                    alert('EemailField ' + validators.required(emailField.value));
+                    return false;
+                }
+                else if (validators.email(emailField.value) !== true)
+                    {
+                        alert `Entered emailField.value is not valid` ; //${validators.required(emailField.value)}`;
+                        return false;
+                    }
+                
+                //validateFields(emailField.value);                   
+                /*
+                if (validators.required(emailField.value)  !== '' )
+                {
+                    alert (emailField.value + ' ' + validators.required(emailField.value));
+                    return false;
+                } 
+                */
+//                else if (validators.email(emailField.value)  !== '' )
+//                {
+//                    alert (emailField.value );
+//                    
+//                    alert (emailField.value + ' ' + validators.email(emailField.value));
+//                    return false;
+//                }   
+                
+//                
+
+//                alert (emailField.value + ' ok ' );
+            
+                  
+                formData.append("txt_area", txtAreaField.value); //validate required
+
+                formData.append("userId", userIdField.value); //validate required
+                if (validators.required(userIdField.value) !== true ) {
+                    alert('UserIdField ' + validators.required(userIdField.value));
+                    return false;
+                }
+                
+                //validateFields(userIdField.value);                
+//                alert(userIdField.value);
+                //console.log('userIdField.value ' + userIdField.value);
+                
+                //perssonal
+                formData.append("firstName", firstNameField.value); //validate required
+                if (validators.required(firstNameField.value) !== true ) {
+                    alert('FirstNameField ' + validators.required(firstNameField.value));
+                    return false;
+                }
+                
+                //validateFields(firstNameField.value);                
+//                alert(firstNameField.value);
+                //console.log('firstNameField.value ' + firstNameField.value);
+                
+                formData.append("middleName", middleNameField.value);
+                if (validators.required(middleNameField.value) !== true ) {
+                    alert('MiddleNameField ' + validators.required(middleNameField.value));
+                    return false;
+                }
+                
+                //validateFields(middleNameField.value);                                
+                //console.log('middleNameField.value ' + middleNameField.value);
+                
+                formData.append("lastName", lastNameField.value);
+                if (validators.required(lastNameField.value) !== true ) {
+                    alert('LastNameField ' + validators.required(lastNameField.value));
+                    return false;
+                }
+                
+                //validateFields(lastNameField.value);         
+                //console.log('lastNameField.value ' + lastNameField.value);
+                
+                formData.append("suffixName", suffixNameField.value);
+                formData.append("age", ageField.value);
+                formData.append("gender", genderField.value);
+                if (validators.required(genderField.value) !== true ) {
+                    alert('genderField ' + validators.required(genderField.value));
+                    return false;
+                }
+                
+                formData.append("birthDate", birthDateField.value);
+                if (validators.required(birthDateField.value) !== true ) {
+                    alert('BirthDateField ' + validators.required(birthDateField.value));
+                    return false;
+                }
+
+                formData.append("placeOfBirth", placeOfBirthField.value);
+
+                
+                formData.append("churchRel", churchRelField.value);
+                formData.append("personalWebSite", personalWebSiteField.value);
+
+                //contact
+                formData.append("phoneNumber", phoneNumberField.value);
+                if (validators.required(phoneNumberField.value) !== true ) {
+                    alert('PhoneNumberField ' + validators.required(phoneNumberField.value));
+                    return false;
+                }
+                
+                formData.append("homePhoneNumber", homePhoneNumberField.value);
+                
+                //address
+                formData.append("houseNumber", houseNumberField.value);
+                formData.append("bldgNumber", bldgNumberField.value);
+                formData.append("brgyNumber", brgyNumberField.value);
+                formData.append("streetNumber", streetNumberField.value);
+                formData.append("streetName", streetNameField.value);
+                formData.append("region", regionField.value);
+                formData.append("city", cityField.value);
+                formData.append("country", countryField.value);
+                
+                //company detail
+                formData.append("profession", professionField.value);
+                formData.append("company", companyField.value);
+                formData.append("companyPhone", companyPhoneField.value);
+                formData.append("companyPlace", companyPlaceField.value);
+                formData.append("companyWebSite", companyWebSiteField.value);
+
+        
+                formData.append("file", fileField.files[0]);
+            
+                formData.append("fileImg", fileImgField.files[0]);
+//                if (validators.required(fileImgField.value) !== true ) {
+//                    alert('FileImgField ' + validators.required(fileImgField.value));
+//                    return false;
+//                }
+                
+                formData.append("fileVideo", fileVideoField.files[0]);
+                
+                //data creation
+                formData.append("createdBy", createdByField.value);
+                formData.append("dateCreated", dateCreatedField.value);
+                formData.append("timestamp", timestampField.value);
+                
+
+                try
+                {    
+//                    alert("res ");
+                    const res = await fetch(`${BACKEND_URL}/saveUser`, {
+                        method: 'POST',
+  //                      headers: { 'Content-Type': 'application/json' },
+                        body: formData //if sending text/data + files
+                       
+                        //body: JSON.stringify(userData) //if sending only text/data no files
+                    });
+                    /*
+                    .then(res.json())
+                    .then(result => console.log(' Saved: '),result)
+                    .catch(err => console.error('Error: '), err);                
+            */
+                    //alert("fetch(`${BACKEND_URL}/addUser`,  ");              
+                    const resultData = await res.json(); 
+                    if (!resultData) throw new Error(`Server error: ${resultData.status}`);	
+                                
+//                    alert('fetch(resultData.success x ' + resultData.success +  ' message: ' 
+//                            + resultData.message );
+                    if (resultData.success) {
+                        console.log('resultData.success ' + resultData.success);
+//                         alert(`300 + ${resultData?.files?.fileImg?.filename}`);
+//                         alert(`301 + ${resultData?.files?.fileImg[0]?.filename}`);
+//                           alert(`302 + ${resultData?.data.files?.fileImg?.filename}`);
+//                        alert(`303 + ${resultData?.data.files?.fileImg[0]?.filename}`);
+                        
+//                        if (!(resultData?.files?.fileImg === null))
+                        if (!resultData?.files?.fileImg)                        
+                        {
+                        console.log('resultData.success ' + resultData.success);
+                            
+//                             alert('100');
+      //console.log(`${resultData?.files?.fileImg?.filename || null} ${resultData?.files?.fileImg?.filename || null}`);                      
+                            idpicField.src = `../uploads/${resultData?.files?.fileImg?.filename || null}`;
+  //                            alert('101');
+                            idpicField.load;
+    //                          alert('102');
+                            //idpicField.onload = () => alert('id picture loaded.');
+                            idpicField.onerror = () => alert('err. ' + idpicField.src);
+//                                + ' ' + resultData.files.fileImg[0].path
+//                                + ' ' + resultData.files.fileImg[0].filename
+//                                + ' ' + resultData.files.fileImg[0].orginalname);
+      //                  alert('101');
+                            
+                        }
+                        
+                        //fileVideoNameField.value = data.files.fileVideo.originalname;
+//                        if (!(resultData?.files?.fileVideo === null)) 
+                        if (!resultData?.files?.fileVideo === null) 
+
+                        {
+//                            console.log(`200 + ${resultData?.data.files?.fileVideo}`);
+//                            console.log(`201 + ${resultData?.data.files?.fileVideo[0].filename}`);
+//                            console.log(`202 + ${resultData?.data.files?.fileVideo.filename}`);
+        //                    console.log(`203 + ${resultData?.files?.fileVideo}`);
+//                            console.log(`204 + ${resultData?.files?.fileVideo.filename} || null`);
+//                            console.log(`205 + ${resultData?.files?.fileVideo[0].filename} || null`);
+                            
+                          //  console.log(`205 + ${resultData?.files?.fileVideo.filename || null}`);
+                            idVideoField.src = `../uploads/${resultData?.files?.fileVideo[0].filename || null}`; //data.files.fileImg.path;
+                          //  console.log(`204 + ${resultData?.files?.fileVideo[0].filename || null}`);
+                            
+                            idVideoField.load;
+                            idVideoField.onload = () => alert('video loaded.');
+                            //idVideoField.onerror = () => alert('err. ' + idVideoField.src); //
+          //                  alert('310');
+//                                + ' ' + resultData.files.fileVideo[0].path
+//                                + ' ' + resultData.files.fileVideo[0].filename
+//                                + ' ' + resultData.files.fileVideo[0].orginalname);
+                        }
+                        console.log('setReadOnlyToForm() ' + userIdField.value );
+                        setReadOnlyToForm();
+                    alert (`User : ${userIdField.value} saved successfully.`);    
+                    }
+
+            
+                    else {
+                        throw new Error(`Data : ${resultData.message} `);
+                    }
+                    document.getElementById("result").textContent = resultData.message; // +   
+//                                ' resultData.file.filename ' + resultData.files.file.filename +
+//                                ' resultData.file.originalme ' + resultData.files.file.originalname +
+//                               ' data.file.path ' + resultData.files.file.path ;
+
+                    
+		} //try	
+                catch (err) {
+                    document.getElementById("result").textContent = "Error12: " + err + " " ;
+                    //alert('outerror' + "Error: " + err + " ");
+				}
+            }
+
+
+$(function() {
+        $('#b_info').on('click', 
+		function(){ 
+                    document.location.href='http://192.168.1.148:3000/';
+                    });
+        });
+
+    
+function validateFields(field) {
+    if (validators.required(field)  !== '' )
+           {
+            alert (field + ' ' + validators.required(field));
+            return false;
+        }    
+    else return;
+    
+}    
+
+const validators = {
+    required: (val => val.toString().trim() !== '' || "This field is required."),   
+    email: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || 'Invalid email format',
+    date: (val) => {
+        const date = new Date(val);
+        return !isNaN(date.getTime()) || 'Invalid date';
+    },
+    minLength: (min) => (val) => val.length >= min || `Minimum ${min}characters`
+};
+
+function validate (data, rules) {
+    const errors = {};
+    for (const  [field, fieldRules] of Object.entries(rules)) {
+            for (const rule of fieldRules) {
+                if (rule !== true)
+                //if result !== true
+                {
+                    errors[field] = rule;
+                    break;
+                }
+            }
+            return errors;
+        }
+    
+}
+
