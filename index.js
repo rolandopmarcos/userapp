@@ -75,7 +75,7 @@ app.get('/', (req, res) => {
 });
 
 console.log("/login");
-app.get('/validlogin',  async function (req, res) {
+app.post('/validlogin',  async function (req, res) {
      console.log("Got a POST request for /validlogin");
    
     //var userData = req.body;

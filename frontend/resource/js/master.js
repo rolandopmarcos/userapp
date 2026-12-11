@@ -258,7 +258,7 @@
               //  alert('frontend/resource');
 
 //                window.open(`http://localhost:3001/index.html`,`_self`);
-                window.open(`http://192.168.1.148:3003/index_PostItApp.html`,`_self`);
+                //window.open(`http://192.168.1.148:3003/index_PostItApp.html`,`_self`);
                 //window.open(`http://localhost:3002/index_PersonMasterApp.html`,`_self`);
                 
                 
