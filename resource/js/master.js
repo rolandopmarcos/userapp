@@ -99,7 +99,7 @@
                             if (resultData.userData.userApp === 'PostItApp')
                                 window.location.href=`http://192.168.1.148:3300/index.html?userData=${userJSON}`; //PostItApp
                             else if (resultData.userData.userApp === 'UseTheApp')
-                                window.location.href=`http://192.168.1.148:3100/index.html?userData=${userJSON}`; //UseTheApp
+                                window.location.href=`http://192.168.1.148:3100/index.html?userData=${userJSON}&src_port=${port}`; //UseTheApp
                             else if (resultData.userData.userApp === 'ThePageBookApp')
                                 window.location.href=`http://192.168.1.148:3100/frontend/index.html`; //ThePageBook
                             else if (resultData.userData.userApp === 'PersonApp')
