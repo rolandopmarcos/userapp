@@ -93,7 +93,7 @@
 //  middleName: 'portugal',
 //  lastName: 'marcos'
 //}                        
-                        
+                         alert ('port ' + port);
                         if (e !== 'view') {
                        //     alert('resultData.userData.buserApp ' + resultData.userData.userApp);
                             if (resultData.userData.userApp === 'PostItApp')
