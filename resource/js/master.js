@@ -97,13 +97,18 @@
                         if (e !== 'view') {
                        //     alert('resultData.userData.buserApp ' + resultData.userData.userApp);
                             if (resultData.userData.userApp === 'PostItApp')
-                                window.location.href=`http://192.168.1.148:3300/index.html?userData=${userJSON}`; //PostItApp
+//                                window.location.href=`http://192.168.1.148:3300/index.html?userData=${userJSON}`; //PostItApp
+                                window.location.href=`https://postitapp-76uq.onrender.com/index.html?userData=${userJSON}`; //PostItApp
                             else if (resultData.userData.userApp === 'UseTheApp')
-                                window.location.href=`http://192.168.1.148:3100/index.html?userData=${userJSON}&src_port=${port}`; //UseTheApp
+//                                window.location.href=`http://192.168.1.148:3100/index.html?userData=${userJSON}&src_port=${port}`; //UseTheApp
+                                window.location.href=` https://userapp-abbe.onrender.com/index.html?userData=${userJSON}&src_port=${port}`; //UseTheApp
                             else if (resultData.userData.userApp === 'ThePageBookApp')
-                                window.location.href=`http://192.168.1.148:3100/frontend/index.html`; //ThePageBook
+                                window.location.href=` https://userapp-abbe.onrender.com/frontend/index.html`; //ThePageBook
+//                                window.location.href=`http://192.168.1.148:3100/frontend/index.html`; //ThePageBook
                             else if (resultData.userData.userApp === 'PersonApp')
-                                window.location.href=`http://192.168.1.148:3200/index.html?userData=${userJSON}`; //ThePageBook
+                                window.location.href=`https://personapp-zd4n.onrender.com/index.html?userData=${userJSON}`; //ThePageBook
+//                                window.location.href=`http://192.168.1.148:3200/index.html?userData=${userJSON}`; //ThePageBook
+
                         
                         
                      //   alert('document.location.href ' + document.location.href);
@@ -112,7 +117,9 @@
                         }
                          else {
                            //  alert(`http://localhost:3100/frontend/viewMyAccount.html?userData=${userJSON}&src_port=${port}`);
-                            document.location.href=`http://192.168.1.148:3100/frontend/viewMyAccount.html?userData=${userJSON}&src_port=${port}`; //`frontend/viewMyAccount.html?userData=${userJSON}`; 
+//                            document.location.href=`http://192.168.1.148:3100/frontend/viewMyAccount.html?userData=${userJSON}&src_port=${port}`; //`frontend/viewMyAccount.html?userData=${userJSON}`; 
+                            document.location.href=`https://userapp-abbe.onrender.com/frontend/viewMyAccount.html?userData=${userJSON}&src_port=${port}`; //`frontend/viewMyAccount.html?userData=${userJSON}`; 
+
                             //   return;
                         }
 
@@ -152,7 +159,8 @@ $(function() {
         $('#b_primary').on('click', 
 		function(){ 
            // alert('button clicked 3100');
-                    document.location.href=`http://192.168.1.148:3100/createNewAccount.html?&src_port=${port}`;
+           document.location.href=`https://userapp-abbe.onrender.com/createNewAccount.html?&src_port=${port}`;
+//           document.location.href=`http://192.168.1.148:3100/createNewAccount.html?&src_port=${port}`;
                     });
         });
 //$(function() {
