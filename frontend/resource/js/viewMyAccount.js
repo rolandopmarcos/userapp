@@ -1,7 +1,7 @@
             
     	   //replace eoth your render backend url 
            //const BACKEND_URL = "http://localhost:3000/";
-            const BACKEND_URL = "https://userapp-abbe.onrender.com";
+            const BACKEND_URL = "";
 //          const BACKEND_URL = "https://your-backend-name.onrender.com";
 			//const user = document.getElementById("user").value;
             //user detail
@@ -166,7 +166,26 @@
 
                 //window.open(`http://localhost:3001/`,`_self`);
                 //window.close();
-                
+
+                if (port === '3100' && src_port_passed === '3001') //https://use-eapp.onrender.com
+                    window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
+//                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
+                else if (port === '3100' && src_port_passed === '3003')
+                    window.open(`https://rolandopmarcos.github.io/post-It/index.html`,`_self`);
+//                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
+                else if (port === '3100' && ((src_port_passed === '3002') || (src_port_passed === '3202')))
+//                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
+                    window.open(`https://rolandopmarcos.github.io/personApp/index.html`,`_self`);
+                else if (port === '3300' && ((src_port_passed === '3003') || (src_port_passed === '3303')))
+//                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);                
+                    window.open(`https://rolandopmarcos.github.io/post-It/index.html`,`_self`);                
+
+                else                     
+//                    window.open(`${protocol}//${hostname}:3000/index.html`,`_self`);
+                    window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
+
+         
+/*                
                 if (port === '3100' && src_port_passed === '3001')
                     window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
                 else if (port === '3100' && src_port_passed === '3003')
@@ -178,7 +197,7 @@
                 else 
                     window.open(`${protocol}//${hostname}:3000/index.html`,`_self`);
                 
-                
+  */              
                 
                 
                 
