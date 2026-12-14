@@ -2,7 +2,7 @@
  "name": "userapp",
  "version": "1.0.0",
  "scripts": {
-  "start": "node index.js 3001",
+  "start": "node index.js",
   "build": "npm install",
   "test": "echo \"Error: no test specified\" && exit 1"
  },
