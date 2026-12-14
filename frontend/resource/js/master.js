@@ -1,7 +1,7 @@
             
     	   //replace eoth your render backend url 
            //const BACKEND_URL = "http://localhost:3000/";
-            const BACKEND_URL = "https://userapp-abbe.onrender.com";
+            const BACKEND_URL = "";
 //            const BACKEND_URL_PERSON = "http://192.168.1.148:3200";
 //            const BACKEND_URL_PERSON = "http://192.168.1.148:3200"; https://personapp-zd4n.onrender.com 
             const BACKEND_URL_PERSON = "https://personapp-zd4n.onrender.com"; 
