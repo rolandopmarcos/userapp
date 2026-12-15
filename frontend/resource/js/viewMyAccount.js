@@ -168,7 +168,7 @@
                 //window.close();
 alert(src_port_passed);
 alert('port from back' + port + ' ' + src_port_passed);
-                if (port === 'usetheapp.onrender.com' && src_port_passed === '3001') //https://usetheapp.onrender.com 3100
+                if (host === 'usetheapp.onrender.com' && src_port_passed === '3001') //https://usetheapp.onrender.com 3100
                     window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
                 else if (host === 'usetheapp.onrender.com' && src_port_passed === '3003') //https://usetheapp.onrender.com
