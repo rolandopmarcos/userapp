@@ -166,7 +166,7 @@
 
                 //window.open(`http://localhost:3001/`,`_self`);
                 //window.close();
-console.log('port from back' + port + ' ' + src_port_passed);
+alert('port from back' + port + ' ' + src_port_passed);
                 if (port === '3100' && src_port_passed === '3001') //https://use-eapp.onrender.com
                     window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
