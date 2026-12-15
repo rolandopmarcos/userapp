@@ -166,14 +166,16 @@
 
                 //window.open(`http://localhost:3001/`,`_self`);
                 //window.close();
+alert(src_port_passed);
 alert('port from back' + port + ' ' + src_port_passed);
-                if (port === '3100' && src_port_passed === '3001') //https://use-eapp.onrender.com
+                if (port === 'usetheapp.onrender.com' && src_port_passed === '3001') //https://usetheapp.onrender.com 3100
                     window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
-                else if (port === '3100' && src_port_passed === '3003')
+                else if (host === 'usetheapp.onrender.com' && src_port_passed === '3003') //https://usetheapp.onrender.com
+                //else if (port === '3100' && src_port_passed === '3003') //https://usetheapp.onrender.com
                     window.open(`https://rolandopmarcos.github.io/post-It/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
-                else if (port === '3100' && ((src_port_passed === '3002') || (src_port_passed === '3202')))
+                else if (host === 'usetheapp.onrender.com' && ((src_port_passed === '3002') || (src_port_passed === '3202')))
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
                     window.open(`https://rolandopmarcos.github.io/personApp/index.html`,`_self`);
                 else if (port === '3300' && ((src_port_passed === '3003') || (src_port_passed === '3303')))
