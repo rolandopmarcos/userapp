@@ -269,6 +269,7 @@
 //                else if (port === '3200')
 //                    window.open(`${protocol}//${hostname}:3002/index_PersonMasterApp.html`,`_self`);
                 if (port === '3100' && src_port_passed === '3001') //https://use-eapp.onrender.com
+//                if (host === 'https://usetheapp.onrender.com') //https://use-eapp.onrender.com
                     window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
                 else if (port === '3100' && src_port_passed === '3003')
