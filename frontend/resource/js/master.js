@@ -268,14 +268,14 @@
 //                    window.open(`${protocol}//${hostname}:3003/index_PostItApp.html`,`_self`);
 //                else if (port === '3200')
 //                    window.open(`${protocol}//${hostname}:3002/index_PersonMasterApp.html`,`_self`);
-                if (port === '3100' && src_port_passed === '3001') //https://use-eapp.onrender.com
-//                if (host === 'https://usetheapp.onrender.com') //https://use-eapp.onrender.com
+                if (host === 'usetheapp.onrender.com' && src_port_passed === '3001') //https://usetheapp.onrender.com 3100
                     window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
-                else if (port === '3100' && src_port_passed === '3003')
+                else if (host === 'usetheapp.onrender.com' && src_port_passed === '3003') //https://usetheapp.onrender.com
+                //else if (port === '3100' && src_port_passed === '3003') //https://usetheapp.onrender.com
                     window.open(`https://rolandopmarcos.github.io/post-It/index.html`,`_self`);
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
-                else if (port === '3100' && ((src_port_passed === '3002') || (src_port_passed === '3202')))
+                else if (host === 'usetheapp.onrender.com' && ((src_port_passed === '3002') || (src_port_passed === '3202')))
 //                    window.open(`${protocol}//${hostname}:${src_port_passed}/index.html`,`_self`);
                     window.open(`https://rolandopmarcos.github.io/personApp/index.html`,`_self`);
                 else if (port === '3300' && ((src_port_passed === '3003') || (src_port_passed === '3303')))
@@ -285,7 +285,6 @@
                 else                     
 //                    window.open(`${protocol}//${hostname}:3000/index.html`,`_self`);
                     window.open(`https://rolandopmarcos.github.io/userapp/index.html`,`_self`);
-
                 
                 
             }
